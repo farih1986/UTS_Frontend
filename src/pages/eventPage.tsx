@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Sidebar from "../components/layouts/sidebar";
+import { BASE_URL } from "../lib/api";
 
 const EventPage = () => {
 
@@ -42,7 +43,7 @@ const EventPage = () => {
   const fetchEvents = async () => {
 
     const response = await fetch(
-      "http://localhost:3000/events"
+      `${BASE_URL}/events`
     );
 
     const data =
@@ -55,7 +56,7 @@ const EventPage = () => {
     async () => {
 
       const response = await fetch(
-        "http://localhost:3000/categories"
+        `${BASE_URL}/categories`
       );
 
       const data =
@@ -69,7 +70,7 @@ const EventPage = () => {
     async () => {
 
       const response = await fetch(
-        "http://localhost:3000/speakers"
+        `${BASE_URL}/speakers`
       );
 
       const data =
@@ -133,7 +134,7 @@ const EventPage = () => {
     if (editId) {
 
       response = await fetch(
-        `http://localhost:3000/events/${editId}`,
+        `${BASE_URL}/events/${editId}`,
         {
           method: "PUT",
 
@@ -152,7 +153,7 @@ const EventPage = () => {
 
 
       response = await fetch(
-        "http://localhost:3000/events",
+        `${BASE_URL}/events`,
         {
           method: "POST",
 
@@ -200,7 +201,7 @@ const EventPage = () => {
     if (!confirmDelete) return;
 
     await fetch(
-      `http://localhost:3000/events/${id}`,
+      `${BASE_URL}/events/${id}`,
       {
         method: "DELETE",
       }

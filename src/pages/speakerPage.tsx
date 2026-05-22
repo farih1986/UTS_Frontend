@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Sidebar from "../components/layouts/sidebar";
+import { BASE_URL } from "../lib/api";
 
 const SpeakerPage = () => {
 
@@ -29,7 +30,7 @@ const SpeakerPage = () => {
 
       const response =
         await fetch(
-          "http://localhost:3000/speakers"
+          `${BASE_URL}/speakers`
         );
 
       const data =
@@ -80,7 +81,7 @@ const SpeakerPage = () => {
       if (editId) {
 
         response = await fetch(
-          `http://localhost:3000/speakers/${editId}`,
+          `${BASE_URL}/speakers/${editId}`,
           {
             method: "PUT",
 
@@ -99,7 +100,7 @@ const SpeakerPage = () => {
 
 
         response = await fetch(
-          "http://localhost:3000/speakers",
+          `${BASE_URL}/speakers`,
           {
             method: "POST",
 
@@ -148,7 +149,7 @@ const SpeakerPage = () => {
         return;
 
       await fetch(
-        `http://localhost:3000/speakers/${id}`,
+        `${BASE_URL}/speakers/${id}`,
         {
           method: "DELETE",
         }

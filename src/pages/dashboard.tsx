@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Sidebar from "../components/layouts/sidebar";
+import { BASE_URL } from "../lib/api";
 
 const DashboardPage = () => {
 
@@ -30,8 +31,7 @@ const DashboardPage = () => {
 
         // FETCH CATEGORY
         const categoryResponse =
-          await fetch(
-            "http://localhost:3000/categories"
+          await fetch(`${BASE_URL}/categories`
           );
 
         const categoryData =
@@ -44,7 +44,7 @@ const DashboardPage = () => {
         // FETCH SPEAKER
         const speakerResponse =
           await fetch(
-            "http://localhost:3000/speakers"
+            `${BASE_URL}/speakers`
           );
 
         const speakerData =
@@ -57,7 +57,7 @@ const DashboardPage = () => {
         // FETCH EVENT
         const eventResponse =
           await fetch(
-            "http://localhost:3000/events"
+            `${BASE_URL}/events`
           );
 
         const eventData =

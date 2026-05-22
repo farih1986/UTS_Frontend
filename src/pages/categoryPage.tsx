@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Sidebar from "../components/layouts/sidebar";
+import { BASE_URL } from "../lib/api";
 
 const CategoryPage = () => {
 
@@ -24,9 +25,7 @@ const CategoryPage = () => {
     async () => {
 
       const response =
-        await fetch(
-          "http://localhost:3000/categories"
-        );
+        await fetch(`${BASE_URL}/categories`)
 
       const data =
         await response.json();
@@ -70,8 +69,7 @@ const CategoryPage = () => {
       // UPDATE
       if (editId) {
 
-        response = await fetch(
-          `http://localhost:3000/categories/${editId}`,
+        response = await fetch(`${BASE_URL}/categories/${editId}`,
           {
             method: "PUT",
 
@@ -90,7 +88,7 @@ const CategoryPage = () => {
 
         // CREATE
         response = await fetch(
-          "http://localhost:3000/categories",
+          `${BASE_URL}/categories`,
           {
             method: "POST",
 
@@ -143,7 +141,7 @@ const CategoryPage = () => {
         return;
 
       await fetch(
-        `http://localhost:3000/categories/${id}`,
+        `${BASE_URL}/categories/${id}`,
         {
           method: "DELETE",
         }
