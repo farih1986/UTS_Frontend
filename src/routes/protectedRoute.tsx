@@ -5,7 +5,7 @@ const ProtectedRoute = ({ children }: any) => {
   const { isLogin } = useAuthStore();
 
   if (!isLogin) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return children;
