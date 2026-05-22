@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/layouts/sidebar";
 import { BASE_URL } from "../lib/api";
 
+console.log(import.meta.env.VITE_API_URL);
+
 const DashboardPage = () => {
 
   const [totalCategories, setTotalCategories] =
